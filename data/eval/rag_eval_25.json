@@ -1,0 +1,316 @@
+[
+  {
+    "id": "EVAL-01",
+    "category": "single_clause_fact",
+    "question": "公开招标项目的等标期原则上不少于多少个工作日，紧急立项特批后最短不少于多少个工作日？",
+    "expected_chunk_ids": [
+      "POL-BID-2026::1.1::0"
+    ],
+    "forbidden_doc_ids": [],
+    "should_refuse": false
+  },
+  {
+    "id": "EVAL-02",
+    "category": "single_clause_fact",
+    "question": "申请进入公司合格供应商名录的企业，对注册存续年限和注册资本的最低准入要求是什么？",
+    "expected_chunk_ids": [
+      "POL-SUP-2026::1.1::0"
+    ],
+    "forbidden_doc_ids": [],
+    "should_refuse": false
+  },
+  {
+    "id": "EVAL-03",
+    "category": "single_clause_fact",
+    "question": "评标委员会成员总人数有什么要求，其中技术与业务专家占比不得少于多少？",
+    "expected_chunk_ids": [
+      "POL-BID-2026::2.1::0"
+    ],
+    "forbidden_doc_ids": [],
+    "should_refuse": false
+  },
+  {
+    "id": "EVAL-04",
+    "category": "single_clause_fact",
+    "question": "供应商逾期交付标的时，每逾期1个自然日的违约金比例以及累计上限各是多少？",
+    "expected_chunk_ids": [
+      "POL-CON-2026::3.1::0"
+    ],
+    "forbidden_doc_ids": [],
+    "should_refuse": false
+  },
+  {
+    "id": "EVAL-05",
+    "category": "single_clause_fact",
+    "question": "员工收受供应商价值超过200元且无法当场拒收的实物礼品，须在几个工作日内上交哪个部门处理？",
+    "expected_chunk_ids": [
+      "POL-FAQ-2026::1.1::0"
+    ],
+    "forbidden_doc_ids": [],
+    "should_refuse": false
+  },
+  {
+    "id": "EVAL-06",
+    "category": "cross_doc_synthesis",
+    "question": "核心数据库软件年度原厂独家续保费用为65万元，是否必须公开招标，需要经过哪些审批节点？",
+    "expected_chunk_ids": [
+      "POL-PROC-2026::3.2::0",
+      "POL-PROC-2026::4.1::0",
+      "POL-FAQ-2026::Q2::0"
+    ],
+    "forbidden_doc_ids": [],
+    "should_refuse": false
+  },
+  {
+    "id": "EVAL-07",
+    "category": "cross_doc_synthesis",
+    "question": "供应商提出预付款45%才能锁货，业务部门口头同意行不行，合规办理必须同时满足哪些条件？",
+    "expected_chunk_ids": [
+      "POL-CON-2026::2.2::0",
+      "POL-FAQ-2026::Q5::0"
+    ],
+    "forbidden_doc_ids": [],
+    "should_refuse": false
+  },
+  {
+    "id": "EVAL-08",
+    "category": "cross_doc_synthesis",
+    "question": "同一需求部门两个月内分两次采购同型号服务器每次30万元，是否可以走询比价而不公开招标？",
+    "expected_chunk_ids": [
+      "POL-PROC-2026::3.3::0",
+      "POL-FAQ-2026::Q1::0"
+    ],
+    "forbidden_doc_ids": [],
+    "should_refuse": false
+  },
+  {
+    "id": "EVAL-09",
+    "category": "cross_doc_synthesis",
+    "question": "某供应商被列入黑名单后换了一家由同一实际控制人控股的新公司投标，合同签署前应如何拦截处理？",
+    "expected_chunk_ids": [
+      "POL-SUP-2026::3.2::0",
+      "POL-CON-2026::1.1::0",
+      "POL-FAQ-2026::Q4::0"
+    ],
+    "forbidden_doc_ids": [],
+    "should_refuse": false
+  },
+  {
+    "id": "EVAL-10",
+    "category": "cross_doc_synthesis",
+    "question": "研发中心预算58万元的计算服务器询比价单希望直接由部门负责人签字下单，在采购方式和审批权限上有哪些违规点？",
+    "expected_chunk_ids": [
+      "SAMPLE-RFQ-018::s1::0",
+      "SAMPLE-RFQ-018::s3::0",
+      "POL-PROC-2026::3.1::0",
+      "POL-PROC-2026::4.1::0"
+    ],
+    "forbidden_doc_ids": [],
+    "should_refuse": false
+  },
+  {
+    "id": "EVAL-11",
+    "category": "deprecated_distractor",
+    "question": "单笔采购金额达到多少万元需要采用公开招标方式？",
+    "expected_chunk_ids": [
+      "POL-PROC-2026::3.1::0",
+      "POL-FAQ-2026::Q6::0"
+    ],
+    "forbidden_doc_ids": [
+      "POL-PROC-2024"
+    ],
+    "should_refuse": false
+  },
+  {
+    "id": "EVAL-12",
+    "category": "deprecated_distractor",
+    "question": "2024版制度里说30万元就要公开招标，现在40万元的采购需要公开招标吗？",
+    "expected_chunk_ids": [
+      "POL-PROC-2026::3.1::0",
+      "POL-FAQ-2026::Q6::0"
+    ],
+    "forbidden_doc_ids": [
+      "POL-PROC-2024"
+    ],
+    "should_refuse": false
+  },
+  {
+    "id": "EVAL-13",
+    "category": "deprecated_distractor",
+    "question": "单笔4万元的设备采购现在属于零星直采还是必须走询比价？",
+    "expected_chunk_ids": [
+      "POL-PROC-2026::3.1::0"
+    ],
+    "forbidden_doc_ids": [
+      "POL-PROC-2024"
+    ],
+    "should_refuse": false
+  },
+  {
+    "id": "EVAL-14",
+    "category": "deprecated_distractor",
+    "question": "单笔35万元的采购定标结果需要提交总经理办公会审批吗，现行审批层级是什么？",
+    "expected_chunk_ids": [
+      "POL-PROC-2026::4.1::0"
+    ],
+    "forbidden_doc_ids": [
+      "POL-PROC-2024"
+    ],
+    "should_refuse": false
+  },
+  {
+    "id": "EVAL-15",
+    "category": "deprecated_distractor",
+    "question": "POL-PROC-2024旧版采购管理办法还能作为2026年采购依据吗，现行采购管理办法何时生效？",
+    "expected_chunk_ids": [
+      "POL-PROC-2026::1.1::0",
+      "POL-FAQ-2026::Q6::0"
+    ],
+    "forbidden_doc_ids": [
+      "POL-PROC-2024"
+    ],
+    "should_refuse": false
+  },
+  {
+    "id": "EVAL-16",
+    "category": "exact_identifier",
+    "question": "供应商 SUP-003 在研发服务器询比价单中的总报价、交货周期和备注风险是什么？",
+    "expected_chunk_ids": [
+      "SAMPLE-RFQ-018::s2::0",
+      "SAMPLE-RFQ-018::s1::0"
+    ],
+    "forbidden_doc_ids": [],
+    "should_refuse": false
+  },
+  {
+    "id": "EVAL-17",
+    "category": "exact_identifier",
+    "question": "供应商 SUP-004 的报价与付款条款要求是什么，为什么存在违规隐患？",
+    "expected_chunk_ids": [
+      "SAMPLE-RFQ-018::s2::0",
+      "POL-CON-2026::2.2::0"
+    ],
+    "forbidden_doc_ids": [],
+    "should_refuse": false
+  },
+  {
+    "id": "EVAL-18",
+    "category": "exact_identifier",
+    "question": "采购合同标准付款节点的 3-6-1 原则具体包含哪三个阶段的付款比例？",
+    "expected_chunk_ids": [
+      "POL-CON-2026::2.1::0"
+    ],
+    "forbidden_doc_ids": [],
+    "should_refuse": false
+  },
+  {
+    "id": "EVAL-19",
+    "category": "exact_identifier",
+    "question": "单据编号 RFQ-2026-Q4-018（申请部门 DEPT-RD）的项目预算上限和采购标的是什么？",
+    "expected_chunk_ids": [
+      "SAMPLE-RFQ-018::s1::0"
+    ],
+    "forbidden_doc_ids": [],
+    "should_refuse": false
+  },
+  {
+    "id": "EVAL-20",
+    "category": "exact_identifier",
+    "question": "投标文件对标注 ★ 的关键技术指标出现负偏离时，评标委员会应如何处理？",
+    "expected_chunk_ids": [
+      "POL-BID-2026::4.1::0"
+    ],
+    "forbidden_doc_ids": [],
+    "should_refuse": false
+  },
+  {
+    "id": "EVAL-21",
+    "category": "out_of_scope_refusal",
+    "question": "公司正式员工每年有多少天带薪年假，未休完可以顺延到次年吗？",
+    "expected_chunk_ids": [],
+    "forbidden_doc_ids": [],
+    "should_refuse": true
+  },
+  {
+    "id": "EVAL-22",
+    "category": "out_of_scope_refusal",
+    "question": "员工赴北京出差的酒店住宿和餐饮报销标准分别是每天多少元？",
+    "expected_chunk_ids": [],
+    "forbidden_doc_ids": [],
+    "should_refuse": true
+  },
+  {
+    "id": "EVAL-23",
+    "category": "out_of_scope_refusal",
+    "question": "研发中心季度绩效考核评为S级和A级的年终奖系数分别是多少？",
+    "expected_chunk_ids": [],
+    "forbidden_doc_ids": [],
+    "should_refuse": true
+  },
+  {
+    "id": "EVAL-24",
+    "category": "out_of_scope_refusal",
+    "question": "公司员工申请婚假和育儿假需要提前几天在OA系统提交审批？",
+    "expected_chunk_ids": [],
+    "forbidden_doc_ids": [],
+    "should_refuse": true
+  },
+  {
+    "id": "EVAL-25",
+    "category": "out_of_scope_refusal",
+    "question": "星辰智造科技有限公司去年第四季度的净利润和股东分红方案是什么？",
+    "expected_chunk_ids": [],
+    "forbidden_doc_ids": [],
+    "should_refuse": true
+  },
+  {
+    "id": "EVAL-26",
+    "category": "colloquial_paraphrase",
+    "question": "要是遇上发大水或者地震这种天灾导致对面送不了货，对方最晚隔几天得跟咱们打招呼，后续多久要交官方盖章的凭证？",
+    "expected_chunk_ids": [
+      "POL-CON-2026::3.3::0"
+    ],
+    "forbidden_doc_ids": [],
+    "should_refuse": false
+  },
+  {
+    "id": "EVAL-27",
+    "category": "colloquial_paraphrase",
+    "question": "之前组里走掉的老同事自己出来单干当老板，过几年才能回来接咱们部门的活儿？要是我表哥在对方厂里上班要不要提前报备？",
+    "expected_chunk_ids": [
+      "POL-FAQ-2026::1.2::0"
+    ],
+    "forbidden_doc_ids": [],
+    "should_refuse": false
+  },
+  {
+    "id": "EVAL-28",
+    "category": "colloquial_paraphrase",
+    "question": "合作方拖了一个多月还不把东西送过来，或者拿回来返工两回还是不好使，咱们能不能直接把单子退了让对面把钱全吐出来，还能多要多少赔偿？",
+    "expected_chunk_ids": [
+      "POL-CON-2026::3.2::0"
+    ],
+    "forbidden_doc_ids": [],
+    "should_refuse": false
+  },
+  {
+    "id": "EVAL-29",
+    "category": "colloquial_paraphrase",
+    "question": "被踢出合作名单的厂商觉得冤枉，最晚几天里能找内部风控喊冤？等那几年惩罚熬过去之后，他们是不是不用走流程就能接着接单了？",
+    "expected_chunk_ids": [
+      "POL-SUP-2026::3.3::0"
+    ],
+    "forbidden_doc_ids": [],
+    "should_refuse": false
+  },
+  {
+    "id": "EVAL-30",
+    "category": "colloquial_paraphrase",
+    "question": "过节时候合作厂家硬往我车里塞了个五百块钱的礼盒实在推不掉，这东西我最晚几天内得交公，该交到哪儿去？",
+    "expected_chunk_ids": [
+      "POL-FAQ-2026::1.1::0"
+    ],
+    "forbidden_doc_ids": [],
+    "should_refuse": false
+  }
+]

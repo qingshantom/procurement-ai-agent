@@ -1,0 +1,98 @@
+{
+  "metadata": {
+    "doc_id": "DATA-LEDGER-2026",
+    "doc_title": "星辰智造虚构供应商主数据与部门年度预算台账（2026）",
+    "doc_type": "ledger",
+    "status": "active",
+    "effective_date": "2026-12-01",
+    "disclaimer": "100% fictional demo dataset for Procurement AI Agent testing only."
+  },
+  "suppliers": [
+    {
+      "supplier_code": "SUP-001",
+      "name": "华云数科有限公司",
+      "grade": "A",
+      "status": "active",
+      "registered_capital_wan": 5000,
+      "years_operating": 8,
+      "blacklist_until": null,
+      "blacklist_reason": null,
+      "single_order_limit_wan": null,
+      "categories": ["IT硬件", "研发服务器", "云基础设施"]
+    },
+    {
+      "supplier_code": "SUP-002",
+      "name": "启明软件系统有限公司",
+      "grade": "B",
+      "status": "active",
+      "registered_capital_wan": 1200,
+      "years_operating": 5,
+      "blacklist_until": null,
+      "blacklist_reason": null,
+      "single_order_limit_wan": null,
+      "categories": ["企业软件", "数据库续保", "技术服务"]
+    },
+    {
+      "supplier_code": "SUP-003",
+      "name": "迅捷智联科技有限公司",
+      "grade": "D",
+      "status": "blacklisted",
+      "registered_capital_wan": 800,
+      "years_operating": 4,
+      "blacklist_until": "2028-06-30",
+      "blacklist_reason": "2025年网络设备招标中查实围标串标",
+      "single_order_limit_wan": 0,
+      "categories": ["IT硬件", "网络设备"]
+    },
+    {
+      "supplier_code": "SUP-004",
+      "name": "蓝鲸硬件科技有限公司",
+      "grade": "C",
+      "status": "probation",
+      "registered_capital_wan": 1500,
+      "years_operating": 6,
+      "blacklist_until": null,
+      "blacklist_reason": null,
+      "single_order_limit_wan": 20,
+      "categories": ["IT硬件", "研发服务器"]
+    },
+    {
+      "supplier_code": "SUP-005",
+      "name": "磐石办公物资有限公司",
+      "grade": "D",
+      "status": "suspended",
+      "registered_capital_wan": 300,
+      "years_operating": 3,
+      "blacklist_until": null,
+      "blacklist_reason": "2026年度交付绩效评分54分，暂停合作6个月（至2027-05-31）",
+      "single_order_limit_wan": 0,
+      "categories": ["通用办公物资"]
+    }
+  ],
+  "department_budgets": [
+    {
+      "dept_code": "DEPT-RD",
+      "dept_name": "研发中心",
+      "fiscal_year": 2026,
+      "annual_budget_wan": 300.0,
+      "spent_wan": 235.0,
+      "remaining_wan": 65.0
+    },
+    {
+      "dept_code": "DEPT-OPS",
+      "dept_name": "运维保障部",
+      "fiscal_year": 2026,
+      "annual_budget_wan": 150.0,
+      "spent_wan": 122.0,
+      "remaining_wan": 28.0
+    },
+    {
+      "dept_code": "DEPT-MKT",
+      "dept_name": "市场部",
+      "fiscal_year": 2026,
+      "annual_budget_wan": 100.0,
+      "spent_wan": 92.5,
+      "remaining_wan": 7.5
+    }
+  ]
+}

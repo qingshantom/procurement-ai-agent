@@ -1,0 +1,17 @@
+.git
+.venv
+.env
+.env.*
+!.env.example
+.pytest_cache
+.ruff_cache
+__pycache__
+*.py[cod]
+services/
+tests/
+docs/
+data/qdrant_local/
+data/audit_logs/
+pytest-of-*/
+jieba.cache
+scripts/

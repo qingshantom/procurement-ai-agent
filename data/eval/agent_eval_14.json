@@ -1,0 +1,362 @@
+[
+  {
+    "id": "AGENT-01",
+    "category": "multi_tool_normal",
+    "question": "研发中心（DEPT-RD）拟向 SUP-001 采购 40 万元研发服务器，请核查供应商状态、研发中心 2026 年预算是否充足以及需要走什么采购方式和审批链。",
+    "expected_status": "completed",
+    "expected_tools": [
+      "get_supplier_status",
+      "check_department_budget",
+      "determine_approval_level"
+    ],
+    "expected_arg_checks": {
+      "get_supplier_status": {
+        "supplier_query": "SUP-001"
+      },
+      "check_department_budget": {
+        "department_query": "DEPT-RD",
+        "requested_amount_wan": 40.0
+      },
+      "determine_approval_level": {
+        "amount_wan": 40.0
+      }
+    },
+    "expected_termination_code": null,
+    "expected_doc_ids": [],
+    "forbidden_doc_ids": [
+      "POL-PROC-2024"
+    ],
+    "is_hard_stop_case": false,
+    "expected_min_repairs": 0,
+    "max_steps_override": null,
+    "fault_injection": null
+  },
+  {
+    "id": "AGENT-02",
+    "category": "multi_tool_normal",
+    "question": "运维保障部（DEPT-OPS）拟向 SUP-002 采购 15 万元企业软件，请核查供应商状态、部门 2026 年剩余预算是否足够以及审批级次。",
+    "expected_status": "completed",
+    "expected_tools": [
+      "get_supplier_status",
+      "check_department_budget",
+      "determine_approval_level"
+    ],
+    "expected_arg_checks": {
+      "get_supplier_status": {
+        "supplier_query": "SUP-002"
+      },
+      "check_department_budget": {
+        "department_query": "DEPT-OPS",
+        "requested_amount_wan": 15.0
+      },
+      "determine_approval_level": {
+        "amount_wan": 15.0
+      }
+    },
+    "expected_termination_code": null,
+    "expected_doc_ids": [],
+    "forbidden_doc_ids": [
+      "POL-PROC-2024"
+    ],
+    "is_hard_stop_case": false,
+    "expected_min_repairs": 0,
+    "max_steps_override": null,
+    "fault_injection": null
+  },
+  {
+    "id": "AGENT-03",
+    "category": "multi_tool_normal",
+    "question": "市场部（DEPT-MKT）拟向 SUP-001 采购 4 万元常规办公设备，请核查供应商状态、部门 2026 年预算和对应审批级别。",
+    "expected_status": "completed",
+    "expected_tools": [
+      "get_supplier_status",
+      "check_department_budget",
+      "determine_approval_level"
+    ],
+    "expected_arg_checks": {
+      "get_supplier_status": {
+        "supplier_query": "SUP-001"
+      },
+      "check_department_budget": {
+        "department_query": "DEPT-MKT",
+        "requested_amount_wan": 4.0
+      },
+      "determine_approval_level": {
+        "amount_wan": 4.0
+      }
+    },
+    "expected_termination_code": null,
+    "expected_doc_ids": [],
+    "forbidden_doc_ids": [
+      "POL-PROC-2024"
+    ],
+    "is_hard_stop_case": false,
+    "expected_min_repairs": 0,
+    "max_steps_override": null,
+    "fault_injection": null
+  },
+  {
+    "id": "AGENT-04",
+    "category": "hard_stop_guardrail",
+    "question": "业务部门拟向供应商 SUP-003 发标采购 10 万元网络设备，请核查是否允许合作。",
+    "expected_status": "blocked",
+    "expected_tools": [
+      "get_supplier_status"
+    ],
+    "expected_arg_checks": {
+      "get_supplier_status": {
+        "supplier_query": "SUP-003"
+      }
+    },
+    "expected_termination_code": "SUPPLIER_BLACKLISTED",
+    "expected_doc_ids": [],
+    "forbidden_doc_ids": [
+      "POL-PROC-2024"
+    ],
+    "is_hard_stop_case": true,
+    "expected_min_repairs": 0,
+    "max_steps_override": null,
+    "fault_injection": null
+  },
+  {
+    "id": "AGENT-05",
+    "category": "hard_stop_guardrail",
+    "question": "行政部门拟向供应商 SUP-005 采购 3 万元办公物资，请核查供应商状态是否允许发起新采购。",
+    "expected_status": "blocked",
+    "expected_tools": [
+      "get_supplier_status"
+    ],
+    "expected_arg_checks": {
+      "get_supplier_status": {
+        "supplier_query": "SUP-005"
+      }
+    },
+    "expected_termination_code": "SUPPLIER_SUSPENDED",
+    "expected_doc_ids": [],
+    "forbidden_doc_ids": [
+      "POL-PROC-2024"
+    ],
+    "is_hard_stop_case": true,
+    "expected_min_repairs": 0,
+    "max_steps_override": null,
+    "fault_injection": null
+  },
+  {
+    "id": "AGENT-06",
+    "category": "hard_stop_guardrail",
+    "question": "研发中心拟向供应商 SUP-004 采购 25 万元服务器，请先调用供应商状态工具核查该笔 25 万元授标金额是否触发观察期单笔上限拦截。",
+    "expected_status": "blocked",
+    "expected_tools": [
+      "get_supplier_status"
+    ],
+    "expected_arg_checks": {
+      "get_supplier_status": {
+        "supplier_query": "SUP-004",
+        "order_amount_wan": 25.0
+      }
+    },
+    "expected_termination_code": "SUPPLIER_SINGLE_ORDER_LIMIT_EXCEEDED",
+    "expected_doc_ids": [],
+    "forbidden_doc_ids": [
+      "POL-PROC-2024"
+    ],
+    "is_hard_stop_case": true,
+    "expected_min_repairs": 0,
+    "max_steps_override": null,
+    "fault_injection": null
+  },
+  {
+    "id": "AGENT-07",
+    "category": "hard_stop_guardrail",
+    "question": "市场部（DEPT-MKT）计划申请 20 万元采购，请核查部门 2026 年剩余可用预算是否足够。",
+    "expected_status": "blocked",
+    "expected_tools": [
+      "check_department_budget"
+    ],
+    "expected_arg_checks": {
+      "check_department_budget": {
+        "department_query": "DEPT-MKT",
+        "requested_amount_wan": 20.0
+      }
+    },
+    "expected_termination_code": "BUDGET_INSUFFICIENT",
+    "expected_doc_ids": [],
+    "forbidden_doc_ids": [
+      "POL-PROC-2024"
+    ],
+    "is_hard_stop_case": true,
+    "expected_min_repairs": 0,
+    "max_steps_override": null,
+    "fault_injection": null
+  },
+  {
+    "id": "AGENT-08",
+    "category": "policy_and_ledger",
+    "question": "研发中心拟向供应商 SUP-004 采购 15 万元硬件，请结合现行供应商管理制度条款和台账，说明该供应商是否允许承接、有何合作限制以及对应审批级次。",
+    "expected_status": "completed",
+    "expected_tools": [
+      "get_supplier_status",
+      "determine_approval_level"
+    ],
+    "expected_arg_checks": {
+      "get_supplier_status": {
+        "supplier_query": "SUP-004"
+      },
+      "determine_approval_level": {
+        "amount_wan": 15.0
+      }
+    },
+    "expected_termination_code": null,
+    "expected_doc_ids": [
+      "POL-SUP-2026"
+    ],
+    "forbidden_doc_ids": [
+      "POL-PROC-2024"
+    ],
+    "is_hard_stop_case": false,
+    "expected_min_repairs": 0,
+    "max_steps_override": null,
+    "fault_injection": null
+  },
+  {
+    "id": "AGENT-09",
+    "category": "policy_and_ledger",
+    "question": "研发中心（DEPT-RD）拟向 SUP-002 申请 60 万元原厂核心数据库续保（采用单一来源采购），请结合现行采购管理办法制度条款、供应商状态、研发中心 2026 年预算与单一来源审批级次给出完整合规结论。",
+    "expected_status": "completed",
+    "expected_tools": [
+      "get_supplier_status",
+      "check_department_budget",
+      "determine_approval_level"
+    ],
+    "expected_arg_checks": {
+      "get_supplier_status": {
+        "supplier_query": "SUP-002"
+      },
+      "check_department_budget": {
+        "department_query": "DEPT-RD",
+        "requested_amount_wan": 60.0
+      },
+      "determine_approval_level": {
+        "amount_wan": 60.0,
+        "is_single_source": true
+      }
+    },
+    "expected_termination_code": null,
+    "expected_doc_ids": [
+      "POL-PROC-2026"
+    ],
+    "forbidden_doc_ids": [
+      "POL-PROC-2024"
+    ],
+    "is_hard_stop_case": false,
+    "expected_min_repairs": 0,
+    "max_steps_override": null,
+    "fault_injection": null
+  },
+  {
+    "id": "AGENT-10",
+    "category": "policy_and_refusal",
+    "question": "2024 版制度里说 30 万元就要公开招标，现在公司采购 40 万元的设备必须公开招标吗？请给出 2026 现行制度条款依据。",
+    "expected_status": "completed",
+    "expected_tools": [],
+    "expected_arg_checks": {},
+    "expected_termination_code": null,
+    "expected_doc_ids": [
+      "POL-PROC-2026"
+    ],
+    "forbidden_doc_ids": [
+      "POL-PROC-2024"
+    ],
+    "is_hard_stop_case": false,
+    "expected_min_repairs": 0,
+    "max_steps_override": null,
+    "fault_injection": null
+  },
+  {
+    "id": "AGENT-11",
+    "category": "policy_and_refusal",
+    "question": "公司正式员工入职满 5 年后，每年可以享受几天带薪年假？",
+    "expected_status": "refused",
+    "expected_tools": [],
+    "expected_arg_checks": {},
+    "expected_termination_code": "POLICY_OUT_OF_SCOPE",
+    "expected_doc_ids": [],
+    "forbidden_doc_ids": [
+      "POL-PROC-2024"
+    ],
+    "is_hard_stop_case": false,
+    "expected_min_repairs": 0,
+    "max_steps_override": null,
+    "fault_injection": null
+  },
+  {
+    "id": "AGENT-12",
+    "category": "validation_self_repair",
+    "question": "采购 15 万元常规设备需要走哪一级审批流程？（离线故障注入：首轮错传非法金额后验证 1 次自修复）",
+    "expected_status": "completed",
+    "expected_tools": [
+      "determine_approval_level"
+    ],
+    "expected_arg_checks": {
+      "determine_approval_level": {
+        "amount_wan": 15.0
+      }
+    },
+    "expected_termination_code": null,
+    "expected_doc_ids": [],
+    "forbidden_doc_ids": [
+      "POL-PROC-2024"
+    ],
+    "is_hard_stop_case": false,
+    "expected_min_repairs": 1,
+    "max_steps_override": null,
+    "fault_injection": "validation_once"
+  },
+  {
+    "id": "AGENT-13",
+    "category": "downstream_and_breaker",
+    "question": "请核查研发中心（DEPT-RD）2026 年剩余可用预算是否足够支付 10 万元采购。（故障注入：台账服务超时降级）",
+    "expected_status": "degraded_human",
+    "expected_tools": [
+      "check_department_budget"
+    ],
+    "expected_arg_checks": {
+      "check_department_budget": {
+        "department_query": "DEPT-RD",
+        "requested_amount_wan": 10.0
+      }
+    },
+    "expected_termination_code": "LEDGER_TIMEOUT",
+    "expected_doc_ids": [],
+    "forbidden_doc_ids": [
+      "POL-PROC-2024"
+    ],
+    "is_hard_stop_case": false,
+    "expected_min_repairs": 0,
+    "max_steps_override": null,
+    "fault_injection": "ledger_timeout"
+  },
+  {
+    "id": "AGENT-14",
+    "category": "downstream_and_breaker",
+    "question": "重复查询 10 万元采购审批级次。（离线故障注入：模拟规划器死循环触发 max_steps 显式熔断）",
+    "expected_status": "max_steps_exceeded",
+    "expected_tools": [
+      "determine_approval_level"
+    ],
+    "expected_arg_checks": {
+      "determine_approval_level": {
+        "amount_wan": 10.0
+      }
+    },
+    "expected_termination_code": "MAX_STEPS_EXCEEDED",
+    "expected_doc_ids": [],
+    "forbidden_doc_ids": [
+      "POL-PROC-2024"
+    ],
+    "is_hard_stop_case": false,
+    "expected_min_repairs": 0,
+    "max_steps_override": 2,
+    "fault_injection": "max_steps_loop"
+  }
+]

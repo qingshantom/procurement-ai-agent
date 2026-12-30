@@ -1,0 +1,96 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.13.4
+    restart: unless-stopped
+    mem_limit: 512m
+    ports:
+      - "127.0.0.1:${QDRANT_HOST_PORT:-16333}:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - |-
+          bash -c 'exec 3<>/dev/tcp/127.0.0.1/6333 && printf "GET /readyz HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n" >&3 && head -n 1 <&3 | grep -q "200"'
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+    networks:
+      - procurement-net
+
+  mock-erp:
+    build:
+      context: ./services/mock-erp
+      dockerfile: Dockerfile
+    image: mock-erp:dev
+    restart: unless-stopped
+    mem_limit: 512m
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "127.0.0.1:${ERP_HOST_PORT:-18081}:8081"
+    environment:
+      SERVER_PORT: "8081"
+      ERP_LEDGER_PATH: /app/data/corpus/08-suppliers-and-budgets.json
+      ERP_INTERNAL_API_KEY: ${ERP_INTERNAL_API_KEY:?ERP_INTERNAL_API_KEY must be set}
+      ERP_FAULT_INJECTION_ENABLED: ${ERP_FAULT_INJECTION_ENABLED:-false}
+    volumes:
+      - ./data/corpus:/app/data/corpus:ro
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -qO-
+        - http://127.0.0.1:8081/health
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+    networks:
+      - procurement-net
+
+  procurement-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: procurement-agent:dev
+    restart: unless-stopped
+    mem_limit: 1536m
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      qdrant:
+        condition: service_healthy
+      mock-erp:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${AGENT_HOST_PORT:-18000}:8000"
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      LEDGER_BACKEND: http
+      ERP_BASE_URL: http://mock-erp:8081
+      ERP_INTERNAL_API_KEY: ${ERP_INTERNAL_API_KEY:?ERP_INTERNAL_API_KEY must be set}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:?DEEPSEEK_API_KEY must be set}
+    volumes:
+      - ./data/corpus:/app/data/corpus:ro
+      - ${FASTEMBED_CACHE_DIR:-~/.cache/fastembed}:/home/appuser/.cache/fastembed
+      - agent_audit_logs:/app/data/audit_logs
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)
+      interval: 15s
+      timeout: 10s
+      retries: 6
+      start_period: 30s
+    networks:
+      - procurement-net
+
+volumes:
+  qdrant_data:
+  agent_audit_logs:
+
+networks:
+  procurement-net:
+    driver: bridge

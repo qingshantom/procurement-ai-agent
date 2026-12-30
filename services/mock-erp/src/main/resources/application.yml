@@ -1,0 +1,16 @@
+server:
+  port: ${SERVER_PORT:8081}
+
+spring:
+  application:
+    name: mock-erp
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%X{traceId:-no-trace}] %logger{36} - %msg%n"
+
+erp:
+  ledger-path: ${ERP_LEDGER_PATH:../../data/corpus/08-suppliers-and-budgets.json}
+  internal-api-key: ${ERP_INTERNAL_API_KEY:}
+  fault-injection-enabled: ${ERP_FAULT_INJECTION_ENABLED:false}
+  fault-delay-ms: ${ERP_FAULT_DELAY_MS:3000}

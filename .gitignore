@@ -1,0 +1,13 @@
+.venv/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+data/qdrant_local/
+data/audit_logs/
+.fastembed_cache/
+jieba.cache
+pytest-of-*/
