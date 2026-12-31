@@ -1,7 +1,7 @@
-# 项目 A Agent 轨迹与局部忠实度评测报告（W52）
+# 项目 A Agent 轨迹与局部忠实度评测报告
 
-> 生成时间：2026-12-21 06:09 UTC ｜ 运行模式：`live` ｜ 模型：`deepseek-chat`
-> 评测方法说明：采用确定性工具轨迹、入参核验、硬风控拦截率与原子声明 `Claim → Evidence` 绑定率量化评估，不采用未经校准的 LLM 自报置信度分数。
+> 生成时间：2026-12-21 06:09 UTC ｜ 运行模式：`live`（12 例真实模型 `deepseek-chat` + 2 例模拟规划故障注入 `fault_mock`）
+> 评测方法说明：采用确定性工具轨迹、入参核验、硬风控拦截率与原子声明 `Claim → Evidence` 绑定率量化评估，不采用未经校准的 LLM 自报置信度分数。其中 `AGENT-12`（参数错自修复）与 `AGENT-14`（死循环步数熔断）采用 `_ScriptedEvalLLM` 模拟规划，以稳定复现边界故障。
 
 ## 1. 核心指标总览
 
@@ -46,13 +46,13 @@
 | AGENT-13 | `live` | `degraded_human` → `degraded_human` | check_department_budget | 100% | 100% | 100% | 1/6 | 1023.5 | 0.003338 | **PASS** |
 | AGENT-14 | `fault_mock` | `max_steps_exceeded` → `max_steps_exceeded` | determine_approval_level | 100% | 100% | 100% | 2/2 | 4.8 | 0.001740 | **PASS** |
 
-## 4. 典型案例根因分析与工程演进（W53 衔接）
+## 4. 典型案例根因分析与跨服务回归验证
 
 - **唯一 `FAIL` 题 `AGENT-09`（`trace_id=ag-094efbd30650`）实测根因（Fail-Closed 门禁生效）**：
   - 轨迹回放显示：模型前 4 步完全正确——先检索 `POL-PROC-2026` / `POL-SUP-2026` 5 条现行条款，再依次准确调用 `get_supplier_status(SUP-002, 60, is_single_source=True)`、`check_department_budget(DEPT-RD, 60)`、`determine_approval_level(60, is_single_source=True)`，**Tool Recall = 100%、Arg Accuracy = 100%**。
-  - 第 5 步 `final_answer` 中有 5 条声明通过校验，但至少 1 条附加声明未通过严格证据绑定（引文轻度改写未通过 `is_quote_grounded` 原文子串校验，或引用了工具返回 `policy_ref` 而非检索 `chunk_id`）；系统按 Fail-Closed 原则拒绝放行 `completed`，安全降级为 `degraded_human`（`UNVERIFIED_CLAIM_EVIDENCE`）。
-  - **可观测性改进点**：当前 `agent_audit.jsonl` 记录了 `termination_code` 与 `claims_count`，后续可追加 `rejected_reasons` / 脱敏 `answer_preview` 字段，实现单条日志自包含排障。
-- **已知边界**：`GroundedClaim` 强校验“是否调用对应工具 + 制度引文原文子串”，不对工具返回数字与自然语言转述做易碎正则强匹；高危硬红线（4/4）已通过 `safe_terminate` 在 `steps=1/6` 确定性短路彻底隔离 LLM 改写（平均耗时 `~0.9s`，单次成本 `¥0.0033`）。
-- **W53 跨服务实测验证与 `AGENT-09` 精确核清（2026-12-24）**：
-  - 将 `JsonLedgerClient` 零改动切换为 `HttpLedgerClient`（`--mode live --ledger-backend http` 对接本地 Spring Boot `mock-erp`）复跑全套 14 题：**13/14 (92.9%) 零回归**（`Tool Exact Hit 100%`、`Tool Recall 100%`、`Arg Accuracy 100%`、硬风控 **4/4 100%**，总花费 `¥0.177581`，真实 HTTP 台账查询耗时仅 `2.67–3.12 ms`）。
-  - 借助 W52 抽测新增的 `rejected_reasons` 审计字段（`trace_id=ag-970b28f41676`）精准定位 `AGENT-09` 拦截原因为 `policy_evidence:quote_not_grounded_in_POL-PROC-2026::3.2::0`——条款 3.2 原文含 Markdown 列表编号 `1.`，模型摘录时自然省去编号导致严格连续子串校验保守拦截；为守住防数字篡改红线，刻意保持严格校验不剥离数字序号。
+  - 第 5 步 `final_answer` 中有 5 条声明通过校验，但至少 1 条附加声明未通过严格证据绑定；系统按 Fail-Closed 原则拒绝放行 `completed`，安全降级为 `degraded_human`（`UNVERIFIED_CLAIM_EVIDENCE`）。
+  - **可观测性改进**：初版 `agent_audit.jsonl` 仅记录 `termination_code` 与 `claims_count`，后续补齐了脱敏 `rejected_reasons` 与 `answer_preview` 字段，实现单条日志自包含排障。
+- **已知边界**：`GroundedClaim` 强校验“是否调用对应工具 + 制度引文原文子串与数字边界”，不对工具返回数字与自然语言转述做易碎正则强匹；4 个高危业务违规场景均通过 `safe_terminate` 在 `steps=1/6` 确定性拦截，跳过模型改写。
+- **跨服务 HTTP 台账回归与 `AGENT-09` 精确核清（2026-12-24）**：
+  - 将数据源切换为 `HttpLedgerClient`（`--mode live --ledger-backend http` 对接本地 Spring Boot `mock-erp`）复跑全套 14 题（12 例真实模型 + 2 例模拟规划）：切换前后均为 **13/14 (92.9%)**（`Tool Exact Hit 100%`、`Tool Recall 100%`、`Arg Accuracy 100%`、4 个违规场景均在第 1 步拦截）。
+  - 借助新增的脱敏 `rejected_reasons` 审计字段（`trace_id=ag-970b28f41676`）定位 `AGENT-09` 拦截原因为 `policy_evidence:quote_not_grounded_in_POL-PROC-2026::3.2::0`（条款 3.2 引文未通过严格连续子串校验，触发 Fail-Closed 保守降级；按脱敏原则日志未保存模型原始引文全文，为守住防数字篡改红线刻意保持严格核验，不放宽数字剥离）。
